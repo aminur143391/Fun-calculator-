@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Fun Calculator App – Funny Twist Calculator with LED Toggle</title>
+<meta name="description" content="Fun Calculator App: a colorful calculator with a funny twist. Wrong answers by default—toggle the LED to see correct answers. 100% offline, privacy-friendly." />
+<meta name="theme-color" content="#6c5ce7">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect rx='26' width='128' height='128' fill='%23ff6f61'/%3E%3Ccircle cx='24' cy='24' r='10' fill='%232ed573'/%3E%3Crect x='18' y='18' width='92' height='36' rx='10' fill='%23fff' opacity='.8'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='44' cy='78' r='12'/%3E%3Ccircle cx='84' cy='78' r='12'/%3E%3Ccircle cx='44' cy='108' r='12'/%3E%3Ccircle cx='84' cy='108' r='12'/%3E%3C/g%3E%3C/svg%3E" />
+
+<!-- Open Graph / Twitter -->
+<meta property="og:title" content="Fun Calculator App" />
+<meta property="og:description" content="Colorful, funny calculator with an LED to switch between wrong and correct answers. Works offline; no data collection." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="" />
+<meta name="twitter:card" content="summary_large_image" />
+
+<!-- Structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Fun Calculator App",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Android, iOS, Web",
+  "description": "A colorful calculator with a funny twist. Shows wrong answers by default; toggle the LED for correct results. 100% offline, privacy-first.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "name": "Fun Calculator" }
+}
+</script>
+
+<style>
+:root{
+  --bg1:#6a11cb; --bg2:#2575fc; --glass:rgba(255,255,255,.12);
+  --stroke:rgba(255,255,255,.25); --text:#0b1020; --text-inv:#fff;
+  --accent:#00e676; --warn:#ff5252; --card:#ffffff;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Arial,sans-serif;background:linear-gradient(135deg,var(--bg1),var(--bg2));color:var(--text-inv)}
+.container{max-width:1080px;margin:0 auto;padding:20px}
+.header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{width:42px;height:42px;flex:0 0 auto}
+.brand h1{font-size:20px;margin:0}
+.header .btn{border:1px solid var(--stroke);background:var(--glass);color:#fff;border-radius:12px;padding:10px 14px;text-decoration:none;font-weight:700}
+.header .btn:hover{background:rgba(255,255,255,.18)}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center;padding:22px;border:1px solid var(--stroke);border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.08));backdrop-filter:blur(14px)}
+@media (max-width:900px){.hero{grid-template-columns:1fr}}
+.hero h2{font-size:36px;margin:0 0 8px}
+.hero p{margin:4px 0 14px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn-primary{background:linear-gradient(180deg,#3ad29f,#16c672);color:#042b1b;border:none;border-radius:12px;padding:12px 16px;font-weight:800;text-decoration:none}
+.btn-ghost{border:1px solid var(--stroke);background:var(--glass);border-radius:12px;padding:12px 16px;color:#fff;text-decoration:none}
+.phone{border-radius:20px;border:1px solid var(--stroke);padding:14px;background:rgba(255,255,255,.12)}
+.phone .screen{border-radius:16px;background:linear-gradient(180deg,#fff,#e6efff);padding:16px;color:#1a1a1a}
+.row{display:flex;align-items:center;justify-content:space-between}
+.led{display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.led-dot{width:16px;height:16px;border-radius:999px;background:var(--warn);box-shadow:0 0 10px var(--warn),inset 0 0 6px rgba(255,255,255,.6)}
+.led.on .led-dot{background:var(--accent);box-shadow:0 0 10px var(--accent),inset 0 0 6px rgba(255,255,255,.6)}
+.calc{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.calc button{border:none;border-radius:12px;padding:12px 0;font-weight:800;background:linear-gradient(180deg,#fff,#dfe7ff);color:#111}
+.badge{display:inline-block;background:rgba(0,0,0,.35);padding:6px 10px;border-radius:999px;font-size:12px;margin-top:10px}
+.section{margin-top:28px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:900px){.cards{grid-template-columns:1fr}}
+.card{background:rgba(255,255,255,.12);border:1px solid var(--stroke);border-radius:18px;padding:16px}
+.card h3{margin:0 0 6px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:900px){.grid-2{grid-template-columns:1fr}}
+.footer{margin:30px 0 10px;opacity:.9}
+small, .muted{opacity:.8}
+hr{border:none;border-top:1px solid var(--stroke);margin:20px 0}
+.pri{background:#fff;border-radius:14px;color:#0a0a0a;padding:16px}
+.pri h3{margin:0 0 8px}
+kbd{background:rgba(255,255,255,.2);padding:2px 6px;border-radius:6px;border:1px solid var(--stroke)}
+/* Toast */
+.toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:rgba(0,0,0,.72);padding:10px 14px;border-radius:999px;opacity:0;color:#fff;font-weight:700;transition:opacity .25s ease, transform .25s ease;z-index:50}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(-4px)}
+</style>
+</head>
+<body>
+<div class="container">
+  <!-- Header -->
+  <header class="header" role="banner">
+    <div class="brand" aria-label="Fun Calculator brand">
+      <!-- tiny inline logo -->
+      <svg viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect rx="26" width="128" height="128" fill="#ff6f61"/>
+        <circle cx="22" cy="22" r="10" fill="#2ed573"/>
+        <rect x="16" y="16" width="96" height="38" rx="10" fill="#fff" opacity=".85"/>
+        <circle cx="48" cy="80" r="12" fill="#fff"/>
+        <circle cx="84" cy="80" r="12" fill="#fff"/>
+        <circle cx="48" cy="110" r="12" fill="#fff"/>
+        <circle cx="84" cy="110" r="12" fill="#fff"/>
+      </svg>
+      <h1>Fun Calculator</h1>
+    </div>
+    <nav>
+      <a class="btn" href="#features">Features</a>
+      <a class="btn" href="#privacy">Privacy</a>
+      <a class="btn" href="#support">Support</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" role="region" aria-label="Hero">
+    <div>
+      <h2>Funny Twist. Serious Smiles. 😄</h2>
+      <p>Default answers are <strong>intentionally wrong</strong> for laughs. Tap the little <strong>LED</strong> to switch to <strong>correct</strong> answers. Colorful, smooth, and privacy-friendly.</p>
+      <div class="cta">
+        <!-- Replace # with real store URLs when ready -->
+        <a class="btn-primary" href="#" title="Coming soon">Get on Google Play</a>
+        <a class="btn-ghost" href="#" title="Coming soon">Get on App Store</a>
+        <span class="badge">Age rating: 3+ / 4+</span>
+      </div>
+    </div>
+
+    <!-- Mini interactive preview (no external code) -->
+    <div class="phone" aria-label="Live preview">
+      <div class="screen">
+        <div class="row">
+          <div id="heroLED" class="led" onclick="toggleHeroLED()" role="button" aria-label="Toggle LED">
+            <div class="led-dot"></div><span style="margin-left:6px;font-weight:700">LED</span>
+          </div>
+          <strong>Fun Calc</strong>
+        </div>
+        <div id="heroResult" style="font-size:32px;font-weight:900;text-align:right;margin-top:10px;">0</div>
+        <div class="calc">
+          <button onclick="pressDemo('7')">7</button>
+          <button onclick="pressDemo('8')">8</button>
+          <button onclick="pressDemo('9')">9</button>
+          <button onclick="pressDemo('+')">+</button>
+          <button onclick="pressDemo('4')">4</button>
+          <button onclick="pressDemo('5')">5</button>
+          <button onclick="pressDemo('6')">6</button>
+          <button onclick="pressDemo('-')">−</button>
+          <button onclick="pressDemo('1')">1</button>
+          <button onclick="pressDemo('2')">2</button>
+          <button onclick="pressDemo('3')">3</button>
+          <button onclick="calcDemo()">=</button>
+        </div>
+        <div class="muted" style="margin-top:8px">LED off = Wrong • LED on = Correct</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="section" role="region" aria-label="Features">
+    <h2>Why you’ll love it</h2>
+    <div class="cards">
+      <article class="card"><h3>Funny by default</h3><p>Answers are “deliberately wrong” to prank friends. Flip the LED to go accurate.</p></article>
+      <article class="card"><h3>Colorful & smooth</h3><p>Modern gradients, rounded buttons, and tiny animations that feel delightful.</p></article>
+      <article class="card"><h3>Works offline</h3><p>No internet required. No sign-in. No trackers. Just fun.</p></article>
+    </div>
+  </section>
+
+  <!-- Screens (optional placeholders) -->
+  <section class="section grid-2" role="region" aria-label="Screenshots">
+    <div class="card">
+      <h3>LED Toggle</h3>
+      <p>Small glowing LED at top-left controls the “truth mode”.</p>
+      <svg viewBox="0 0 300 160" width="100%" height="140" xmlns="http://www.w3.org/2000/svg">
+        <rect x="10" y="10" rx="18" ry="18" width="280" height="140" fill="#ffffff" opacity=".15" stroke="rgba(255,255,255,.5)"/>
+        <circle cx="40" cy="32" r="10" fill="#2ed573"/>
+        <rect x="60" y="22" rx="8" width="200" height="20" fill="#ffffff" opacity=".7"/>
+        <g fill="#fff" transform="translate(30,60)">
+          <circle cx="0" cy="0" r="12"/><circle cx="40" cy="0" r="12"/><circle cx="80" cy="0" r="12"/>
+          <circle cx="0" cy="40" r="12"/><circle cx="40" cy="40" r="12"/><circle cx="80" cy="40" r="12"/>
+        </g>
+      </svg>
+    </div>
+    <div class="card">
+      <h3>Privacy-first</h3>
+      <p>No collection, no sharing, no tracking. Period.</p>
+      <ul>
+        <li>Offline by design</li>
+        <li>No personal data</li>
+        <li>No third-party analytics</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Privacy -->
+  <section id="privacy" class="section" role="region" aria-label="Privacy policy">
+    <h2>Privacy Policy</h2>
+    <div class="pri">
+      <h3>Fun Calculator App</h3>
+      <p>Fun Calculator App values your privacy.</p>
+      <p>We do not collect, store, or share any personal information.</p>
+      <p>The app works completely offline and does not require any user data.</p>
+      <p>No third-party services are used to track or analyze your activity.</p>
+      <!-- If you host a separate policy page, put the URL below -->
+      <p class="muted"><strong>Store Listing Tip:</strong> Google Play / App Store require a public Privacy Policy URL. You can host this same text as an HTML page and paste its link in your store listing.</p>
+    </div>
+  </section>
+
+  <!-- Support -->
+  <section id="support" class="section" role="region" aria-label="Support">
+    <h2>Support</h2>
+    <div class="cards">
+      <article class="card">
+        <h3>Email</h3>
+        <p>Get help via email. We usually respond quickly.</p>
+        <p><a class="btn-primary" href="mailto:aminurali13799@gmail.com?subject=Fun%20Calculator%20Support">aminurali13799@gmail.com</a></p>
+      </article>
+      <article class="card">
+        <h3>WhatsApp</h3>
+        <p>Start a chat on WhatsApp.</p>
+        <p><a class="btn-ghost" target="_blank" rel="noopener" href="https://wa.me/919641330620?text=Hi!%20I%20need%20help%20with%20Fun%20Calculator">Message on WhatsApp</a></p>
+      </article>
+      <article class="card">
+        <h3>About</h3>
+        <p>Age Rating: <strong>3+ (Google Play) / 4+ (iOS)</strong></p>
+        <p class="muted">A playful calculator showing wrong answers until you switch the LED on.</p>
+      </article>
+    </div>
+  </section>
+
+  <hr/>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="row">
+      <small>© <span id="year"></span> Fun Calculator</small>
+      <small>Made with ❤️ for laughs (and math).</small>
+    </div>
+  </footer>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+  // Mini interactive hero calculator (demo only)
+  let heroExpression = "";
+  let heroLEDOn = false;
+  function toggleHeroLED(){
+    heroLEDOn = !heroLEDOn;
+    document.getElementById('heroLED').classList.toggle('on', heroLEDOn);
+    showToast(heroLEDOn ? "LED on: Correct mode" : "LED off: Funny wrong mode");
+  }
+  function pressDemo(ch){
+    const allowed = '0123456789+-';
+    if(!allowed.includes(ch)) return;
+    heroExpression += ch;
+    document.getElementById('heroResult').textContent = heroExpression;
+  }
+  function calcDemo(){
+    try{
+      // eslint-disable-next-line no-new-func
+      const correct = Function('"use strict";return (' + heroExpression + ')')();
+      const shown = heroLEDOn ? correct : makeWrong(correct);
+      document.getElementById('heroResult').textContent = formatNumber(shown);
+      heroExpression = "" + (heroLEDOn ? correct : shown);
+    }catch(e){
+      document.getElementById('heroResult').textContent = 'Error';
+    }
+  }
+  function makeWrong(v){
+    if(!isFinite(v)) return v;
+    const k = (Math.floor(Math.random()*9)+1)/100; // 1–9%
+    return Math.random()>.5 ? v*(1+k) : v*(1-k);
+  }
+  function formatNumber(val){
+    if(typeof val!=='number'||!isFinite(val)) return String(val);
+    return Math.abs(val)>=1e10?val.toExponential(6):val.toLocaleString(undefined,{maximumFractionDigits:10});
+  }
+  function showToast(msg){
+    const t=document.getElementById('toast');
+    t.textContent=msg; t.classList.add('show');
+    clearTimeout(window.__t); window.__t=setTimeout(()=>t.classList.remove('show'),1600);
+  }
+  // year
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
